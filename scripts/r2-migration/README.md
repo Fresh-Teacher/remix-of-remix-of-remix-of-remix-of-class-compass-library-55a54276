@@ -8,14 +8,14 @@ The workflows default to the original Cloudflare bucket account. You no longer n
 
 In **Fresh-Teacher/remix-of-class-compass-library-69 → Settings → Secrets and variables → Actions**, add:
 
-- `R2_ACCESS_KEY_ID`: the access key ID for your current R2 S3 API token, as a repository secret or variable.
-- `R2_SECRET_ACCESS_KEY`: that same token's matching secret access key, as a **repository secret only**.
+- `R2_SECRET_ACCESS_KEY`: the secret access key of the R2 token, as a **repository secret**. This is the only setting that must be added.
+- `R2_ACCESS_KEY_ID` (optional): only when you use a token you created yourself. Without it, each workflow uses the access key ID of the original token, exactly as the source repository did.
 
-Do not reuse the other repository's old access key ID with a newly generated secret. Both values must belong to the same token. Revoke any credentials shared in chat and use a fresh pair.
+The access key ID and the secret must belong to the same token. With the original secret, leave `R2_ACCESS_KEY_ID` unset; with a new token, add both values from that token. The original defaults differ per workflow: the documents workflow uses one token, the image, cover and song workflows another. Revoke any credentials shared in chat and use a fresh pair.
 
 Use a matching key pair authorized for all three existing buckets: `fresh-documents`, `thumbnails`, and `fresh-music`. These are GitHub Actions settings, not Lovable app secrets. Personal account settings and environment secrets are not automatically available to these jobs; these workflows do not select an environment. Keep the existing bucket names and public addresses unless you also update the app's resolvers.
 
-Before uploading, the shared check reports **each missing setting by name**, without printing values, and links directly to this repository's Actions settings. A dry run does not require credentials and does not verify R2 authentication. Removing a check cannot make an absent or mismatched key pair authenticate.
+There is no separate check step: the upload script itself names any missing setting. A dry run needs no credentials and does not verify R2 access; an HTTP 403 during upload means the key ID and secret do not match or the token may not write to that bucket.
 
 After this change syncs, start a **new workflow run** on the updated branch rather than re-running an older failed run, which may use the older workflow definition.
 
