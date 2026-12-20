@@ -83,3 +83,9 @@
 - [x] Check workflow syntax with actionlint, migration coverage, real PDF rendering and app resolver tests.
 - [x] Restore the original account default, support repository ID variables, and report individual missing R2 credentials safely.
 - [ ] Owner: save a fresh matching R2 key pair in repository Actions settings and start a new migration run after sync; no uploads triggered here.
+
+# Confirmed Cloudflare media links
+- [x] Check existing non-movie GitHub assets against their public R2 keys.
+- [x] Point confirmed media copies and imported artwork consumers at R2 without changing catalog source hashes or movie providers.
+- [ ] Verify focused tests and library entrance in the running app.
+- [ ] Upload missing door/page-turn audio, fonts and the two missing library graphics (awaits owner migration credentials/workflow).

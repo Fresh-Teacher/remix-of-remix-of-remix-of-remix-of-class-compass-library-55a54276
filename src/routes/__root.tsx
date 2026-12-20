@@ -1,3 +1,4 @@
+import { cloudflareAssetUrl } from '@/lib/cloudflare-media';
 import { CATALOG_REPO_RAW } from '@/lib/remote-catalog';
 import { useMatches as useImportedMatches } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -143,8 +144,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon.ico`} sizes="16x16 32x32 48x48" />
         <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon-48x48.png`} type="image/png" sizes="48x48" />
         <link rel="icon" href={`${CATALOG_REPO_RAW}/public/favicon-96x96.png`} type="image/png" sizes="96x96" />
-        <link rel="icon" href={appIcon.url} type="image/png" sizes="192x192" />
-        <link rel="apple-touch-icon" href={appleIcon.url} sizes="180x180" />
+        <link rel="icon" href={cloudflareAssetUrl(appIcon.url)} type="image/png" sizes="192x192" />
+        <link rel="apple-touch-icon" href={cloudflareAssetUrl(appleIcon.url)} sizes="180x180" />
       </head>
       <body {...importedDocument?.body}>
         {children}

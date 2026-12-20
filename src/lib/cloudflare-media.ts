@@ -1,5 +1,7 @@
 import { sha1 } from '@noble/hashes/legacy.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
+import confirmedMediaPaths from '@/data/cloudflare-media-paths.json';
+import confirmedLogos from '@/data/cloudflare-stored-logos.json';
 
 // Keys must stay identical to scripts/r2-migration/migrate-images.mjs of the migration project.
 export const CLOUDFLARE_MUSIC_BASE = 'https://pub-c4490965054a47848aebc93781fbb89f.r2.dev';
@@ -8,6 +10,17 @@ export const CLOUDFLARE_IMAGE_BASE = 'https://pub-7b75faf17883423fb426cb533f205a
 const MEDIA_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico', '.avif', '.mp3', '.wav', '.m4a', '.aac', '.ogg']);
 const SONG_HOSTS = new Set(['www.howwe.ug', 'www.djerycom.ug']);
 const ASSETS_MEDIA = 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/';
+const confirmedMedia = new Set(confirmedMediaPaths);
+
+/** Only switch copies confirmed in the public bucket; unuploaded files retain their source. */
+export function cloudflareAssetUrl(source: string): string {
+  const logo = (confirmedLogos as Record<string, string>)[source];
+  if (logo) return logo;
+  if (!source.startsWith(ASSETS_MEDIA)) return source;
+  const path = source.slice(ASSETS_MEDIA.length);
+  if (path.startsWith('movies/') || path.startsWith('series/') || !confirmedMedia.has(path)) return source;
+  return `${CLOUDFLARE_IMAGE_BASE}/media/${path}`;
+}
 const LESSON_THUMBNAIL = /^https:\/\/i\.ytimg\.com\/vi\/([A-Za-z0-9_-]{6,20})\/mqdefault\.jpg$/;
 const IMAGE_PREFIXES = { radio: 'radio/stations/', tv: 'tv/channels/', cast: 'movies/cast/' } as const;
 
