@@ -31,7 +31,7 @@ import { useLocation } from '@tanstack/react-router';
 import { appIdentity } from '@/lib/pwa-identity';
 import { MusicPlayerProvider, GlobalMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { FloatingVideoDock } from '@/components/freshflix/FloatingVideoDock';
-import { ChristmasOverlay } from '@/components/christmas-overlay';
+import { SeasonalOverlay } from '@/components/christmas-overlay';
 
 function NotFoundComponent() {
   return <NotFoundPage />;
@@ -175,7 +175,7 @@ function RootComponent() {
       <AppBottomNav />
       <VisitorNotices app={entertainment ? 'freshflix' : 'library'} />
       <Toaster />
-      <ChristmasOverlay />
+      <SeasonalOverlay />
       </MusicPlayerProvider>
     </QueryClientProvider>
   );

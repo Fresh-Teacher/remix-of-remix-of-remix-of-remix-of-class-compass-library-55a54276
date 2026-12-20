@@ -1,3 +1,8 @@
+# Eid celebration
+- [x] Add matching lanterns, crescents and golden sparkles for both Eid holidays.
+- [x] Verify lunar scheduling, reduced motion and phone/desktop placement across all sections (12 focused tests and browser checks).
+- Calendar dates use Umm al-Qura estimates; Uganda's local moon-sighting announcements may differ.
+
 # Christmas celebration
 - [x] Raise lights beneath the slogan on the plank; verified Library, Radio and Fresh TV at 360px and 1280px, six focused tests and build checks.
 - [x] Add site-wide string lights and gentle snowfall without remote media or scripts.
