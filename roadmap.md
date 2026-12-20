@@ -1,3 +1,8 @@
+# Christmas celebration
+- [x] Add site-wide string lights and gentle snowfall without remote media or scripts.
+- [x] Include pause/play and reduced-motion support; stop rendering in background tabs.
+- [x] Verify dates, phone/desktop navigation, animation controls and build checks.
+
 # Homepage counters
 
 - [x] Add reference-inspired counter cards below Radio and Fresh TV heroes.
