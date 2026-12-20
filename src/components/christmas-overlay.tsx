@@ -7,11 +7,11 @@ const bulbColors = ['#ff4d4d', '#ffd54a', '#42d392', '#4da3ff', '#e056fd'];
 export function ChristmasOverlay() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(false);
-  const [paused, setPaused] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(true);
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updateMotion = () => setPaused(motion.matches);
+    const updateMotion = () => setReducedMotion(motion.matches);
     const updateSeason = () => setActive(isChristmasSeason(new Date()));
     updateSeason();
     updateMotion();
@@ -50,32 +50,51 @@ export function ChristmasOverlay() {
     };
     const draw = (delta: number) => {
       ctx.clearRect(0, 0, width, height);
-      const wireY = (x: number) => 8 + Math.sin((x / 170) * Math.PI) ** 2 * 12;
-      ctx.strokeStyle = '#284435';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      for (let x = 0; x <= width; x += 2) {
-        if (x === 0) ctx.moveTo(x, wireY(x));
-        else ctx.lineTo(x, wireY(x));
-      }
-      ctx.stroke();
-      for (let x = 18, i = 0; x < width; x += 34, i++) {
-        const y = wireY(x);
-        const color = bulbColors[i % bulbColors.length] ?? '#ffd54a';
-        ctx.globalAlpha = paused ? 0.9 : 0.72 + Math.sin(elapsed * 1.4 + i) * 0.22;
-        ctx.fillStyle = '#284435';
-        ctx.fillRect(x - 2, y, 4, 5);
-        ctx.shadowColor = color;
-        ctx.shadowBlur = 12;
-        ctx.fillStyle = color;
+      // Measure the real plank so the lights follow every section and viewport.
+      const bar = Array.from(document.querySelectorAll<HTMLElement>('.wooden-top-bar'))
+        .map(element => element.getBoundingClientRect())
+        .find(rect => rect.width > 0 && rect.bottom > 0 && rect.top < height);
+      if (bar) {
+        const start = bar.left;
+        const end = bar.right;
+        const wireY = (x: number) => bar.bottom - 5 + Math.sin(((x - start) / 150) * Math.PI) ** 2 * 10;
+        ctx.strokeStyle = '#284435';
+        ctx.lineWidth = 1.5;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+        ctx.shadowBlur = 3;
+        ctx.shadowOffsetY = 2;
         ctx.beginPath();
-        ctx.ellipse(x, y + 9, 3.5, 5.5, 0, 0, Math.PI * 2);
-        ctx.fill();
+        for (let x = start; x <= end; x += 2) {
+          if (x === start) ctx.moveTo(x, wireY(x));
+          else ctx.lineTo(x, wireY(x));
+        }
+        ctx.stroke();
+        // Tiny retaining loops tuck over the bottom rim of the wood.
+        for (let x = start; x < end; x += 150) {
+          ctx.beginPath();
+          ctx.ellipse(x, bar.bottom - 5, 3, 4, 0, Math.PI, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.shadowOffsetY = 0;
         ctx.shadowBlur = 0;
+        for (let x = start + 18, i = 0; x < end; x += 34, i++) {
+          const y = wireY(x);
+          const color = bulbColors[i % bulbColors.length] ?? '#ffd54a';
+          ctx.globalAlpha = reducedMotion ? 0.9 : 0.72 + Math.sin(elapsed * 1.4 + i) * 0.22;
+          ctx.fillStyle = '#284435';
+          ctx.fillRect(x - 2, y, 4, 5);
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.ellipse(x, y + 9, 3.5, 5.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
       }
       ctx.globalAlpha = 1;
-      // Paused/reduced-motion mode keeps only steady lights, not a frozen snow curtain.
-      if (paused) return;
+      // Reduced motion keeps only steady lights, not a frozen snow curtain.
+      if (reducedMotion) return;
       ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 1;
@@ -115,28 +134,26 @@ export function ChristmasOverlay() {
     const syncVisibility = () => {
       window.cancelAnimationFrame(frame);
       previous = 0;
-      if (!document.hidden && !paused) frame = window.requestAnimationFrame(tick);
+      if (!document.hidden && !reducedMotion) frame = window.requestAnimationFrame(tick);
       else draw(0);
     };
     resize();
     syncVisibility();
+    const redraw = () => draw(0);
+    const observer = new MutationObserver(redraw);
+    observer.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('scroll', redraw, { passive: true, capture: true });
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', syncVisibility);
     return () => {
       window.cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', redraw, true);
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', syncVisibility);
     };
-  }, [active, paused]);
+  }, [active, reducedMotion]);
 
   if (!active) return null;
-  return <>
-    <canvas ref={canvasRef} className="christmas-canvas" data-testid="christmas-decoration" aria-hidden="true" />
-    <button type="button" className="christmas-toggle" onClick={() => setPaused(value => !value)}
-      aria-label={paused ? 'Play Christmas animation' : 'Pause Christmas animation'}
-      title={paused ? 'Play Christmas animation' : 'Pause Christmas animation'}>
-      <span aria-hidden="true">{paused ? '❄' : '⏸'}</span>
-      <span>{paused ? 'Snow on' : 'Pause snow'}</span>
-    </button>
-  </>;
+  return <canvas ref={canvasRef} className="christmas-canvas" data-testid="christmas-decoration" aria-hidden="true" />;
 }

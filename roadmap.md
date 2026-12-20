@@ -1,7 +1,8 @@
 # Christmas celebration
 - [x] Add site-wide string lights and gentle snowfall without remote media or scripts.
-- [x] Include pause/play and reduced-motion support; stop rendering in background tabs.
-- [x] Verify dates, phone/desktop navigation, animation controls and build checks.
+- [x] Keep reduced-motion support and stop rendering in background tabs, without a snow button.
+- [x] Verify dates, phone/desktop navigation and build checks.
+- [x] Verify bottom-rim lights and uninterrupted snowfall on phone and desktop (four focused tests and browser navigation checks).
 
 # Homepage counters
 
