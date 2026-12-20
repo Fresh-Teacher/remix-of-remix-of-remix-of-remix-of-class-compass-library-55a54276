@@ -8,11 +8,17 @@ Checked on 20 December 2026 using public HTTP HEAD requests. Movies excluded.
 - Updated direct media references, legacy pages, document badges, imported graphics, loader images and install icons to confirmed R2 copies.
 - Existing document, PDF-cover, lesson thumbnail and Howwe/DJ Erycom audio consumers already prefer their R2 copies; original catalog addresses are retained as stable hashing identifiers and quiet fallback sources.
 - Music artwork: 50 correctly named SHA-256 baked images checked, 50 HTTP 200. Shared artwork resolver now prefers music/artwork/{24-character-hash}.webp in the images bucket. This sample does not confirm every artwork upload.
-- Ugandan radio logos: 9 verified copies now prefer R2; 59 checked keys returned 404 and one check failed. Ugandan TV: all 16 checked keys returned 404. International logos retain existing Cloudflare-first behavior.
+- Ugandan radio logos: 9 station rows (7 unique logo URLs) with verified copies now prefer R2; 59 checked keys returned 404 and one check failed. Ugandan TV: all 16 checked keys returned 404. International logos retain existing Cloudflare-first behavior.
+
+## Verification
+
+- 99 focused checks passed, 3 pre-existing checks skipped. Desktop and phone browser checks confirmed the door and all 17 class covers load from R2.
+- Application compilation passed after the final source changes.
+- The earlier full suite had four failures: three old source-URL expectations were updated and now pass; one independent GitHub Pages education export expectation remains outside this media-only change.
 
 ## Not found at migration keys
 
-83 Assets/local-media keys returned 404: 79 font files, door audio, page-turn audio, Google Drive graphic and Tertiary cover. These are left at their existing addresses rather than redirected to broken R2 links. The audit does not list private buckets or prove files are absent under unrelated keys.
+83 original Assets/local-media keys returned 404. Two graphics were subsequently confirmed under alternate keys: media/tertiary-cover.jpg and media/google-drive.webp, both HTTP 200; both now resolve to those R2 links. The remaining 81 missing keys are 79 font files, door audio and page-turn audio, left at their existing addresses rather than redirected to broken R2 links. The audit does not list private buckets or prove files are absent under unrelated keys.
 
 - https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/800cf087-b092-43de-a94e-f7e10548a715/caveat-bold.ttf → 404
 - https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/770c0880-a7b1-4486-83f3-e7f6e0149a6b/caveat-semibold.ttf → 404

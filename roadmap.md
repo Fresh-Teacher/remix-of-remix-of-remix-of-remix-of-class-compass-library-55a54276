@@ -87,5 +87,6 @@
 # Confirmed Cloudflare media links
 - [x] Check existing non-movie GitHub assets against their public R2 keys.
 - [x] Point confirmed media copies and imported artwork consumers at R2 without changing catalog source hashes or movie providers.
-- [ ] Verify focused tests and library entrance in the running app.
-- [ ] Upload missing door/page-turn audio, fonts and the two missing library graphics (awaits owner migration credentials/workflow).
+- [x] Verify focused tests and library entrance in the running app (99 passed, phone and desktop, all 17 covers).
+- [x] Resolve Tertiary and Google Drive graphics to their verified alternate R2 filenames.
+- [ ] Upload missing door/page-turn audio and fonts (awaits owner migration credentials/workflow).

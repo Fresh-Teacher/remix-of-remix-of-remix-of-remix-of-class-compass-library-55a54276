@@ -5,6 +5,10 @@ import { movieImageSources } from '@/lib/freshflix/movie-images';
 const images = 'https://pub-7b75faf17883423fb426cb533f205a42.r2.dev';
 
 describe('Cloudflare songs and pictures', () => {
+  it('uses the alternate uploaded filename for the Google Drive graphic', () => {
+    expect(cloudflareAssetUrl('https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/51e37768-6508-42bd-83a7-40a29d3bfa7e/google-drive.webp'))
+      .toBe(`${images}/media/google-drive.webp`);
+  });
   it('uses the confirmed R2 copy of the library door picture', () => {
     expect(cloudflareAssetUrl('https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp'))
       .toBe(`${images}/media/05202c7a-1caf-4280-9631-fe59ca4f1e68/7c2eea45ca9862de.webp`);

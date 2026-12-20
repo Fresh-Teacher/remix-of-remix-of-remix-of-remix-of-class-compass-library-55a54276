@@ -11,6 +11,10 @@ const MEDIA_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.sv
 const SONG_HOSTS = new Set(['www.howwe.ug', 'www.djerycom.ug']);
 const ASSETS_MEDIA = 'https://raw.githubusercontent.com/Fresh-Teacher/Assets/main/public/local-media/';
 const confirmedMedia = new Set(confirmedMediaPaths);
+const alternateMediaPaths: Record<string, string> = {
+  '79d2032b-1bc2-4c6e-94c1-3d4919879d0a/tertiary-cover.jpg': 'tertiary-cover.jpg',
+  '51e37768-6508-42bd-83a7-40a29d3bfa7e/google-drive.webp': 'google-drive.webp',
+};
 
 /** Only switch copies confirmed in the public bucket; unuploaded files retain their source. */
 export function cloudflareAssetUrl(source: string): string {
@@ -18,6 +22,8 @@ export function cloudflareAssetUrl(source: string): string {
   if (logo) return logo;
   if (!source.startsWith(ASSETS_MEDIA)) return source;
   const path = source.slice(ASSETS_MEDIA.length);
+  const alternate = alternateMediaPaths[path];
+  if (alternate) return `${CLOUDFLARE_IMAGE_BASE}/media/${alternate}`;
   if (path.startsWith('movies/') || path.startsWith('series/') || !confirmedMedia.has(path)) return source;
   return `${CLOUDFLARE_IMAGE_BASE}/media/${path}`;
 }
