@@ -15,7 +15,8 @@ describe('Christmas decoration motion', () => {
     });
     const context = { setTransform: vi.fn(), clearRect: vi.fn(), beginPath: vi.fn(),
       moveTo: vi.fn(), lineTo: vi.fn(), stroke: vi.fn(), fillRect: vi.fn(),
-      ellipse: vi.fn(), fill: vi.fn(), arc: vi.fn() };
+      ellipse: vi.fn(), fill: vi.fn(), arc: vi.fn(), save: vi.fn(),
+      restore: vi.fn(), rect: vi.fn(), clip: vi.fn() };
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as unknown as CanvasRenderingContext2D);
     const animation = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(1);
     const bar = document.createElement('header');

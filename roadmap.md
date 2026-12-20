@@ -1,4 +1,5 @@
 # Christmas celebration
+- [x] Raise lights beneath the slogan on the plank; verified Library, Radio and Fresh TV at 360px and 1280px, six focused tests and build checks.
 - [x] Add site-wide string lights and gentle snowfall without remote media or scripts.
 - [x] Keep reduced-motion support and stop rendering in background tabs, without a snow button.
 - [x] Verify dates, phone/desktop navigation and build checks.

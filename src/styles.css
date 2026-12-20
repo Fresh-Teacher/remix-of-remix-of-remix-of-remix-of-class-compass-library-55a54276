@@ -312,7 +312,7 @@
   text-align: var(--sign-align); overflow: hidden; text-decoration: none;
   -webkit-text-stroke: .5px currentColor;
   text-shadow: 0 0 7px var(--updates-wood-highlight), 0 1px 0 var(--updates-wood-highlight);
-  white-space: nowrap; transform: rotate(-1deg);
+  white-space: nowrap; transform: rotate(-1deg); transform-origin: left center;
 }
 .library-brand svg { width: 1.5em; height: 1.5em; }
 .library-brand-caption { display: block; font-size: var(--sign-caption-size); letter-spacing: var(--sign-caption-spacing); line-height: 1.1; font-weight: 700; opacity: 1; -webkit-text-stroke: .35px currentColor; }

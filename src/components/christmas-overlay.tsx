@@ -51,13 +51,29 @@ export function ChristmasOverlay() {
     const draw = (delta: number) => {
       ctx.clearRect(0, 0, width, height);
       // Measure the real plank so the lights follow every section and viewport.
-      const bar = Array.from(document.querySelectorAll<HTMLElement>('.wooden-top-bar'))
-        .map(element => element.getBoundingClientRect())
-        .find(rect => rect.width > 0 && rect.bottom > 0 && rect.top < height);
-      if (bar) {
+      const barElement = Array.from(document.querySelectorAll<HTMLElement>('.wooden-top-bar'))
+        .find(element => {
+          const rect = element.getBoundingClientRect();
+          return rect.width > 0 && rect.bottom > 0 && rect.top < height;
+        });
+      if (barElement) {
+        const bar = barElement.getBoundingClientRect();
+        const sloganElement = barElement.querySelector<HTMLElement>('.library-brand-caption, .ff-brand-slogan');
+        const sloganRange = document.createRange();
+        if (sloganElement) sloganRange.selectNodeContents(sloganElement);
+        // Measure lettering, not the wide rotated brand container.
+        const slogan = sloganElement ? sloganRange.getBoundingClientRect() : undefined;
+        // Leave room for the shallow drape and the bulbs below the lettering.
+        const baseline = slogan && slogan.height > 0 ? slogan.bottom + 3 : bar.bottom - 20;
+        const lightScale = Math.max(0, Math.min(1, (bar.bottom - baseline - 1) / 18.5));
         const start = bar.left;
         const end = bar.right;
-        const wireY = (x: number) => bar.bottom - 5 + Math.sin(((x - start) / 150) * Math.PI) ** 2 * 10;
+        const wireY = (x: number) => baseline + Math.sin(((x - start) / 150) * Math.PI) ** 2 * 4 * lightScale;
+        // Keep the decoration and its glow on the wood, clear of page content.
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(bar.left, bar.top, bar.width, bar.height);
+        ctx.clip();
         ctx.strokeStyle = '#284435';
         ctx.lineWidth = 1.5;
         ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
@@ -69,10 +85,10 @@ export function ChristmasOverlay() {
           else ctx.lineTo(x, wireY(x));
         }
         ctx.stroke();
-        // Tiny retaining loops tuck over the bottom rim of the wood.
+        // Tiny retaining loops fasten the string to the plank.
         for (let x = start; x < end; x += 150) {
           ctx.beginPath();
-          ctx.ellipse(x, bar.bottom - 5, 3, 4, 0, Math.PI, Math.PI * 2);
+          ctx.ellipse(x, baseline, 3, 2, 0, Math.PI, Math.PI * 2);
           ctx.stroke();
         }
         ctx.shadowOffsetY = 0;
@@ -82,15 +98,16 @@ export function ChristmasOverlay() {
           const color = bulbColors[i % bulbColors.length] ?? '#ffd54a';
           ctx.globalAlpha = reducedMotion ? 0.9 : 0.72 + Math.sin(elapsed * 1.4 + i) * 0.22;
           ctx.fillStyle = '#284435';
-          ctx.fillRect(x - 2, y, 4, 5);
+          ctx.fillRect(x - 2, y, 4, 5 * lightScale);
           ctx.shadowColor = color;
           ctx.shadowBlur = 12;
           ctx.fillStyle = color;
           ctx.beginPath();
-          ctx.ellipse(x, y + 9, 3.5, 5.5, 0, 0, Math.PI * 2);
+          ctx.ellipse(x, y + 9 * lightScale, 3.5 * lightScale, 5.5 * lightScale, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.shadowBlur = 0;
         }
+        ctx.restore();
       }
       ctx.globalAlpha = 1;
       // Reduced motion keeps only steady lights, not a frozen snow curtain.
